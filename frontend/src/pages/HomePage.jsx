@@ -71,7 +71,7 @@ export default function HomePage() {
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-cyan-400 text-xs font-mono font-semibold">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span>LEARNSPHERE • {totalCourses || 15} LIVE COURSES AVAILABLE</span>
+              <span>LEARNSPHERE • {totalCourses} COURSES AVAILABLE</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black text-zinc-50 tracking-tight leading-[1.1]">

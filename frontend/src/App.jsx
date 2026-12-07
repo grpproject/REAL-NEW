@@ -25,88 +25,69 @@ import RegisterPage from './pages/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
-  return (
-    <AuthProvider>
-      <Router>
-        <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-          <Navbar />
-          <AuthPromptModal />
+   
+return (
+  <AuthProvider>
+    <Router>
+      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-indigo-500/20 selection:text-indigo-900">
+        <Navbar />
+        <AuthPromptModal />
 
-          <main className="flex-1">
-            <Routes>
-              {/* Public & Student Read Pages */}
-              <Route path="/" element={<HomePage />} />
-              <Route path="/courses" element={<CourseListPage />} />
-              <Route path="/courses/:id" element={<CourseDetailsPage />} />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/courses" element={<CourseListPage />} />
+            <Route path="/courses/:id" element={<CourseDetailsPage />} />
 
-              {/* Course Registration Page / Flow */}
-              <Route path="/register-course" element={<CourseRegistrationPage />} />
-              <Route path="/register-course/:courseId" element={<CourseRegistrationPage />} />
+            <Route path="/register-course" element={<CourseRegistrationPage />} />
+            <Route path="/register-course/:courseId" element={<CourseRegistrationPage />} />
 
-              {/* Student Authenticated Pages */}
-              <Route
-                path="/my-courses"
-                element={
-                  <ProtectedRoute>
-                    <MyCoursesPage />
-                  </ProtectedRoute>
-                }
-              />
+            <Route path="/my-courses" element={
+              <ProtectedRoute>
+                <MyCoursesPage />
+              </ProtectedRoute>
+            } />
 
-              {/* Admin Protected Pages */}
-              <Route
-                path="/admin/courses"
-                element={
-                  <AdminRoute>
-                    <CourseManagementPage />
-                  </AdminRoute>
-                }
-              />
-              <Route
-                path="/admin/courses/add"
-                element={
-                  <AdminRoute>
-                    <AddCoursePage />
-                  </AdminRoute>
-                }
-              />
-              <Route
-                path="/admin/courses/:id/edit"
-                element={
-                  <AdminRoute>
-                    <EditCoursePage />
-                  </AdminRoute>
-                }
-              />
-              <Route
-                path="/admin/materials"
-                element={
-                  <AdminRoute>
-                    <LearningMaterialPage />
-                  </AdminRoute>
-                }
-              />
-              <Route
-                path="/admin/enrollments"
-                element={
-                  <AdminRoute>
-                    <AdminEnrollmentsPage />
-                  </AdminRoute>
-                }
-              />
+            <Route path="/admin/courses" element={
+              <AdminRoute>
+                <CourseManagementPage />
+              </AdminRoute>
+            } />
 
-              {/* Authentication */}
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
+            <Route path="/admin/courses/add" element={
+              <AdminRoute>
+                <AddCoursePage />
+              </AdminRoute>
+            } />
 
-              {/* Fallback 404 */}
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </main>
+            <Route path="/admin/courses/:id/edit" element={
+              <AdminRoute>
+                <EditCoursePage />
+              </AdminRoute>
+            } />
 
-          <Footer />
-        </div>
-      </Router>
-    </AuthProvider>
-  );
+            <Route path="/admin/materials" element={
+              <AdminRoute>
+                <LearningMaterialPage />
+              </AdminRoute>
+            } />
+
+            <Route path="/admin/enrollments" element={
+              <AdminRoute>
+                <AdminEnrollmentsPage />
+              </AdminRoute>
+            } />
+
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
+    </Router>
+  </AuthProvider>
+);
+
 }

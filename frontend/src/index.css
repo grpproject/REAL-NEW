@@ -1,30 +1,85 @@
+
 @import "tailwindcss";
 
+/* Global Light Theme */
 :root {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: dark;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #09090b;
-  color: #f4f4f5;
+  background: #f8fafc;
+  color: #1e293b;
 }
 
-.font-mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+/* Replace existing dark backgrounds */
+[class~="bg-zinc-950"],
+[class~="bg-zinc-950/85"] {
+  background-color: #f8fafc !important;
 }
 
-/* Subtle tech grid pattern for hero sections */
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(39, 39, 42, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(39, 39, 42, 0.45) 1px, transparent 1px);
-  background-size: 36px 36px;
+[class*="bg-zinc-900"] {
+  background-color: #ffffff !important;
 }
 
-/* Custom focus ring defaults */
+[class*="bg-zinc-800"] {
+  background-color: #f1f5f9 !important;
+}
+
+/* Fix dark text colors */
+[class~="text-zinc-50"],
+[class~="text-zinc-100"] {
+  color: #0f172a !important;
+}
+
+[class~="text-zinc-200"] {
+  color: #1e293b !important;
+}
+
+[class~="text-zinc-300"] {
+  color: #334155 !important;
+}
+
+[class~="text-zinc-400"] {
+  color: #64748b !important;
+}
+
+[class~="text-zinc-500"] {
+  color: #64748b !important;
+}
+
+/* Borders */
+[class*="border-zinc-800"],
+[class*="border-zinc-700"] {
+  border-color: #e2e8f0 !important;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  color: #1e293b;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Buttons */
+button,
+a {
+  transition: all 0.2s ease;
+}
+
+/* Focus */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -34,18 +89,20 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Dark scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
-  height: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #f1f5f9;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
+  background: #cbd5e1;
+  border-radius: 10px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #94a3b8;
 }
